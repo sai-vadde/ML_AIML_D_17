@@ -1,0 +1,164 @@
+import json
+import csv
+import random
+import os
+from tqdm import tqdm
+from multiprocessing import cpu_count, Pool
+
+# ======================================================
+# CONFIG
+# ======================================================
+DATA_FILE = r"C:\CTI_Pipeline\data\dataset_summaries.jsonl"
+PRED_FILE = r"C:\CTI_Pipeline\outputs\predicted_summaries.jsonl"
+OUT_CSV = r"C:\CTI_Pipeline\outputs\human_eval_sample.csv"
+
+SAMPLE_N = 30
+BATCH_SIZE = 5000              # For streaming JSONL in chunks
+RANDOM_SEED = 42               # Set to None for non-deterministic
+USE_MULTIPROCESS = False       # Turn on CPU parallelism
+
+# ======================================================
+# Helpers
+# ======================================================
+def load_jsonl_in_batches(path, batch_size=BATCH_SIZE):
+    """Stream JSONL file in batches."""
+    batch = []
+    with open(path, "r", encoding="utf-8") as f:
+        for line in f:
+            if line.strip():
+                batch.append(line)
+            if len(batch) >= batch_size:
+                yield batch
+                batch = []
+        if batch:
+            yield batch
+
+
+def parse_json_line(line):
+    """Safe JSON parses with error handling."""
+    try:
+        return json.loads(line)
+    except Exception:
+        return None
+
+
+def ensure_dir(path):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+
+
+# ======================================================
+# Load Data + Predictions
+# ======================================================
+def load_refs_events():
+    refs = {}
+    events = {}
+
+    print("\nLoading reference summaries...")
+    for batch in tqdm(load_jsonl_in_batches(DATA_FILE), desc="Reading DATA", unit="batch"):
+        if USE_MULTIPROCESS:
+            with Pool(cpu_count()) as p:
+                objects = p.map(parse_json_line, batch)
+        else:
+            objects = map(parse_json_line, batch)
+
+        for obj in objects:
+            if obj is None:
+                continue
+            refs[obj["id"]] = obj["summary"]
+            events[obj["id"]] = obj["events"]
+
+    return refs, events
+
+
+def load_predictions():
+    preds = {}
+
+    print("\nLoading model predictions...")
+    for batch in tqdm(load_jsonl_in_batches(PRED_FILE), desc="Reading PRED", unit="batch"):
+        if USE_MULTIPROCESS:
+            with Pool(cpu_count()) as p:
+                objects = p.map(parse_json_line, batch)
+        else:
+            objects = map(parse_json_line, batch)
+
+        for obj in objects:
+            if obj is None:
+                continue
+            preds[obj["id"]] = obj["pred_summary"]
+
+    return preds
+
+
+# ======================================================
+# Resume Support
+# ======================================================
+def load_existing_output():
+    """Return the set of IDs already written to the eval CSV."""
+    if not os.path.exists(OUT_CSV):
+        return set()
+
+    done = set()
+    with open(OUT_CSV, "r", encoding="utf-8") as f:
+        reader = csv.reader(f)
+        next(reader, None)  # skip header
+        for row in reader:
+            if row:
+                done.add(row[0])
+
+    return done
+
+
+# ======================================================
+# Main
+# ======================================================
+def main():
+    ensure_dir(OUT_CSV)
+
+    if RANDOM_SEED is not None:
+        random.seed(RANDOM_SEED)
+
+    refs, events = load_refs_events()
+    preds = load_predictions()
+
+    common_ids = list(set(refs.keys()) & set(preds.keys()))
+    print(f"\nFound {len(common_ids)} intersecting IDs.")
+
+    # RESUME
+    already_written = load_existing_output()
+    print(f"Resuming: {len(already_written)} IDs already written.")
+
+    # Filter out finished ones
+    remaining_ids = [cid for cid in common_ids if cid not in already_written]
+
+    # Sample ONLY from unfinished IDs
+    sample_ids = random.sample(remaining_ids, min(SAMPLE_N, len(remaining_ids)))
+
+    write_header = not os.path.exists(OUT_CSV) or len(already_written) == 0
+
+    with open(OUT_CSV, "a", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+
+        if write_header:
+            writer.writerow([
+                "id", "events", "reference_summary", "model_summary",
+                "fluency_1_5", "completeness_1_5",
+                "accuracy_1_5", "usefulness_1_5",
+                "hallucination_yes_no", "comments"
+            ])
+
+        print("\nWriting CSV rows...")
+        for sid in tqdm(sample_ids, desc="Writing rows"):
+            writer.writerow([
+                sid,
+                events.get(sid, ""),
+                refs.get(sid, ""),
+                preds.get(sid, ""),
+                "", "", "", "", "", ""
+            ])
+
+    print("\n✅ Saved human eval CSV →", OUT_CSV)
+
+
+# ======================================================
+if __name__ == "__main__":
+    main()

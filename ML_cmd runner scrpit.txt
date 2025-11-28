@@ -1,0 +1,364 @@
+Microsoft Windows [Version 10.0.26100.6725]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\kartik raval>C:\CTI_Pipeline\venv\Scripts\activate
+
+(venv) C:\Users\kartik raval>pip install --upgrade pip
+Requirement already satisfied: pip in c:\cti_pipeline\venv\lib\site-packages (23.0.1)
+Collecting pip
+ERROR: Operation cancelled by user
+
+[notice] A new release of pip is available: 23.0.1 -> 25.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+(venv) C:\Users\kartik raval>pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
+Looking in indexes: https://download.pytorch.org/whl/cu124
+Requirement already satisfied: torch in c:\cti_pipeline\venv\lib\site-packages (2.5.1+cu124)
+Requirement already satisfied: torchvision in c:\cti_pipeline\venv\lib\site-packages (0.20.1+cu124)
+Requirement already satisfied: torchaudio in c:\cti_pipeline\venv\lib\site-packages (2.5.1+cu124)
+Requirement already satisfied: fsspec in c:\cti_pipeline\venv\lib\site-packages (from torch) (2025.9.0)
+Requirement already satisfied: filelock in c:\cti_pipeline\venv\lib\site-packages (from torch) (3.19.1)
+Requirement already satisfied: networkx in c:\cti_pipeline\venv\lib\site-packages (from torch) (3.3)
+Requirement already satisfied: jinja2 in c:\cti_pipeline\venv\lib\site-packages (from torch) (3.1.3)
+Requirement already satisfied: sympy==1.13.1 in c:\cti_pipeline\venv\lib\site-packages (from torch) (1.13.1)
+Requirement already satisfied: typing-extensions>=4.8.0 in c:\cti_pipeline\venv\lib\site-packages (from torch) (4.9.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in c:\cti_pipeline\venv\lib\site-packages (from sympy==1.13.1->torch)(1.3.0)
+Requirement already satisfied: numpy in c:\cti_pipeline\venv\lib\site-packages (from torchvision) (2.1.2)
+Requirement already satisfied: pillow!=8.3.*,>=5.3.0 in c:\cti_pipeline\venv\lib\site-packages (from torchvision) (11.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in c:\cti_pipeline\venv\lib\site-packages (from jinja2->torch) (2.1.5)
+
+[notice] A new release of pip is available: 23.0.1 -> 25.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+(venv) C:\Users\kartik raval>pip install transformers datasets accelerate sentencepiece evaluate rouge_score bert-scoresacrebleu pandas tqdm
+Requirement already satisfied: transformers in c:\cti_pipeline\venv\lib\site-packages (4.57.3)
+Requirement already satisfied: datasets in c:\cti_pipeline\venv\lib\site-packages (4.4.1)
+Requirement already satisfied: accelerate in c:\cti_pipeline\venv\lib\site-packages (1.12.0)
+Requirement already satisfied: sentencepiece in c:\cti_pipeline\venv\lib\site-packages (0.2.1)
+Requirement already satisfied: evaluate in c:\cti_pipeline\venv\lib\site-packages (0.4.6)
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ConnectTimeoutError(<pip._vendor.urllib3.connection.HTTPSConnection object at 0x0000024C9EE82890>, 'Connection to pypi.org timed out. (connect timeout=15)')': /simple/rouge-score/
+Collecting rouge_score
+  Downloading rouge_score-0.1.2.tar.gz (17 kB)
+  Preparing metadata (setup.py) ... done
+Collecting bert-score
+  Downloading bert_score-0.3.13-py3-none-any.whl (61 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 61.1/61.1 kB 3.4 MB/s eta 0:00:00
+Collecting sacrebleu
+  Downloading sacrebleu-2.5.1-py3-none-any.whl (104 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 104.1/104.1 kB 5.9 MB/s eta 0:00:00
+Requirement already satisfied: pandas in c:\cti_pipeline\venv\lib\site-packages (2.3.3)
+Requirement already satisfied: tqdm in c:\cti_pipeline\venv\lib\site-packages (4.67.1)
+Requirement already satisfied: packaging>=20.0 in c:\cti_pipeline\venv\lib\site-packages (from transformers) (25.0)
+Requirement already satisfied: pyyaml>=5.1 in c:\cti_pipeline\venv\lib\site-packages (from transformers) (6.0.3)
+Requirement already satisfied: numpy>=1.17 in c:\cti_pipeline\venv\lib\site-packages (from transformers) (2.1.2)
+Requirement already satisfied: regex!=2019.12.17 in c:\cti_pipeline\venv\lib\site-packages (from transformers) (2025.11.3)
+Requirement already satisfied: requests in c:\cti_pipeline\venv\lib\site-packages (from transformers) (2.32.5)
+Requirement already satisfied: safetensors>=0.4.3 in c:\cti_pipeline\venv\lib\site-packages (from transformers) (0.7.0)
+Requirement already satisfied: tokenizers<=0.23.0,>=0.22.0 in c:\cti_pipeline\venv\lib\site-packages (from transformers) (0.22.1)
+Requirement already satisfied: huggingface-hub<1.0,>=0.34.0 in c:\cti_pipeline\venv\lib\site-packages (from transformers) (0.36.0)
+Requirement already satisfied: filelock in c:\cti_pipeline\venv\lib\site-packages (from transformers) (3.19.1)
+Requirement already satisfied: fsspec[http]<=2025.10.0,>=2023.1.0 in c:\cti_pipeline\venv\lib\site-packages (from datasets) (2025.9.0)
+Requirement already satisfied: multiprocess<0.70.19 in c:\cti_pipeline\venv\lib\site-packages (from datasets) (0.70.18)
+Requirement already satisfied: xxhash in c:\cti_pipeline\venv\lib\site-packages (from datasets) (3.6.0)
+Requirement already satisfied: httpx<1.0.0 in c:\cti_pipeline\venv\lib\site-packages (from datasets) (0.28.1)
+Requirement already satisfied: dill<0.4.1,>=0.3.0 in c:\cti_pipeline\venv\lib\site-packages (from datasets) (0.4.0)
+Requirement already satisfied: pyarrow>=21.0.0 in c:\cti_pipeline\venv\lib\site-packages (from datasets) (22.0.0)
+Requirement already satisfied: torch>=2.0.0 in c:\cti_pipeline\venv\lib\site-packages (from accelerate) (2.5.1+cu124)
+Requirement already satisfied: psutil in c:\cti_pipeline\venv\lib\site-packages (from accelerate) (7.1.3)
+Collecting absl-py
+  Downloading absl_py-2.3.1-py3-none-any.whl (135 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.8/135.8 kB 7.8 MB/s eta 0:00:00
+Collecting nltk
+  Downloading nltk-3.9.2-py3-none-any.whl (1.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 3.4 MB/s eta 0:00:00
+Requirement already satisfied: six>=1.14.0 in c:\cti_pipeline\venv\lib\site-packages (from rouge_score) (1.17.0)
+Collecting matplotlib
+  Downloading matplotlib-3.10.7-cp310-cp310-win_amd64.whl (8.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.1/8.1 MB 5.5 MB/s eta 0:00:00
+Collecting portalocker
+  Downloading portalocker-3.2.0-py3-none-any.whl (22 kB)
+Collecting tabulate>=0.8.9
+  Downloading tabulate-0.9.0-py3-none-any.whl (35 kB)
+Requirement already satisfied: colorama in c:\cti_pipeline\venv\lib\site-packages (from sacrebleu) (0.4.6)
+Collecting lxml
+  Downloading lxml-6.0.2-cp310-cp310-win_amd64.whl (4.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 4.5 MB/s eta 0:00:00
+Requirement already satisfied: pytz>=2020.1 in c:\cti_pipeline\venv\lib\site-packages (from pandas) (2025.2)
+Requirement already satisfied: python-dateutil>=2.8.2 in c:\cti_pipeline\venv\lib\site-packages (from pandas) (2.9.0.post0)
+Requirement already satisfied: tzdata>=2022.7 in c:\cti_pipeline\venv\lib\site-packages (from pandas) (2025.2)
+Requirement already satisfied: aiohttp!=4.0.0a0,!=4.0.0a1 in c:\cti_pipeline\venv\lib\site-packages (from fsspec[http]<=2025.10.0,>=2023.1.0->datasets) (3.13.2)
+Requirement already satisfied: idna in c:\cti_pipeline\venv\lib\site-packages (from httpx<1.0.0->datasets) (3.11)
+Requirement already satisfied: httpcore==1.* in c:\cti_pipeline\venv\lib\site-packages (from httpx<1.0.0->datasets) (1.0.9)
+Requirement already satisfied: certifi in c:\cti_pipeline\venv\lib\site-packages (from httpx<1.0.0->datasets) (2025.11.12)
+Requirement already satisfied: anyio in c:\cti_pipeline\venv\lib\site-packages (from httpx<1.0.0->datasets) (4.11.0)
+Requirement already satisfied: h11>=0.16 in c:\cti_pipeline\venv\lib\site-packages (from httpcore==1.*->httpx<1.0.0->datasets) (0.16.0)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in c:\cti_pipeline\venv\lib\site-packages (from huggingface-hub<1.0,>=0.34.0->transformers) (4.9.0)
+Requirement already satisfied: urllib3<3,>=1.21.1 in c:\cti_pipeline\venv\lib\site-packages (from requests->transformers) (2.5.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in c:\cti_pipeline\venv\lib\site-packages (from requests->transformers) (3.4.4)
+Requirement already satisfied: sympy==1.13.1 in c:\cti_pipeline\venv\lib\site-packages (from torch>=2.0.0->accelerate) (1.13.1)
+Requirement already satisfied: networkx in c:\cti_pipeline\venv\lib\site-packages (from torch>=2.0.0->accelerate) (3.3)
+Requirement already satisfied: jinja2 in c:\cti_pipeline\venv\lib\site-packages (from torch>=2.0.0->accelerate) (3.1.3)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in c:\cti_pipeline\venv\lib\site-packages (from sympy==1.13.1->torch>=2.0.0->accelerate) (1.3.0)
+Collecting kiwisolver>=1.3.1
+  Downloading kiwisolver-1.4.9-cp310-cp310-win_amd64.whl (73 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.7/73.7 kB ? eta 0:00:00
+Collecting contourpy>=1.0.1
+  Downloading contourpy-1.3.2-cp310-cp310-win_amd64.whl (221 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.2/221.2 kB 6.8 MB/s eta 0:00:00
+Collecting fonttools>=4.22.0
+  Downloading fonttools-4.60.1-cp310-cp310-win_amd64.whl (2.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 2.6 MB/s eta 0:00:00
+Collecting pyparsing>=3
+  Downloading pyparsing-3.2.5-py3-none-any.whl (113 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 113.9/113.9 kB 6.9 MB/s eta 0:00:00
+Requirement already satisfied: pillow>=8 in c:\cti_pipeline\venv\lib\site-packages (from matplotlib->bert-score) (11.3.0)
+Collecting cycler>=0.10
+  Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Requirement already satisfied: joblib in c:\cti_pipeline\venv\lib\site-packages (from nltk->rouge_score) (1.5.2)
+Collecting click
+  Downloading click-8.3.1-py3-none-any.whl (108 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 108.3/108.3 kB 6.1 MB/s eta 0:00:00
+Collecting pywin32>=226
+  Downloading pywin32-311-cp310-cp310-win_amd64.whl (9.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.6/9.6 MB 4.1 MB/s eta 0:00:00
+Requirement already satisfied: attrs>=17.3.0 in c:\cti_pipeline\venv\lib\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets) (25.4.0)
+Requirement already satisfied: aiosignal>=1.4.0 in c:\cti_pipeline\venv\lib\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets) (1.4.0)
+Requirement already satisfied: frozenlist>=1.1.1 in c:\cti_pipeline\venv\lib\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets) (1.8.0)
+Requirement already satisfied: multidict<7.0,>=4.5 in c:\cti_pipeline\venv\lib\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets) (6.7.0)
+Requirement already satisfied: propcache>=0.2.0 in c:\cti_pipeline\venv\lib\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets) (0.4.1)
+Requirement already satisfied: yarl<2.0,>=1.17.0 in c:\cti_pipeline\venv\lib\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets) (1.22.0)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in c:\cti_pipeline\venv\lib\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets) (2.6.1)
+Requirement already satisfied: async-timeout<6.0,>=4.0 in c:\cti_pipeline\venv\lib\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets) (5.0.1)
+Requirement already satisfied: exceptiongroup>=1.0.2 in c:\cti_pipeline\venv\lib\site-packages (from anyio->httpx<1.0.0->datasets) (1.3.1)
+Requirement already satisfied: sniffio>=1.1 in c:\cti_pipeline\venv\lib\site-packages (from anyio->httpx<1.0.0->datasets) (1.3.1)
+Requirement already satisfied: MarkupSafe>=2.0 in c:\cti_pipeline\venv\lib\site-packages (from jinja2->torch>=2.0.0->accelerate) (2.1.5)
+Installing collected packages: pywin32, tabulate, pyparsing, portalocker, lxml, kiwisolver, fonttools, cycler, contourpy, click, absl-py, sacrebleu, nltk, matplotlib, rouge_score, bert-score
+  DEPRECATION: rouge_score is being installed using the legacy 'setup.py install' method, because it does not have a 'pyproject.toml' and the 'wheel' package is not installed. pip 23.1 will enforce this behaviour change. A possible replacement is to enable the '--use-pep517' option. Discussion can be found at https://github.com/pypa/pip/issues/8559
+  Running setup.py install for rouge_score ... done
+Successfully installed absl-py-2.3.1 bert-score-0.3.13 click-8.3.1 contourpy-1.3.2 cycler-0.12.1 fonttools-4.60.1 kiwisolver-1.4.9 lxml-6.0.2 matplotlib-3.10.7 nltk-3.9.2 portalocker-3.2.0 pyparsing-3.2.5 pywin32-311 rouge_score-0.1.2 sacrebleu-2.5.1 tabulate-0.9.0
+
+[notice] A new release of pip is available: 23.0.1 -> 25.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+(venv) C:\Users\kartik raval>cd C:\CTI_Pipeline
+
+(venv) C:\CTI_Pipeline>python finetune_t5_small.py
+Loading dataset jsonl: C:\CTI_Pipeline\data\dataset_summaries.jsonl
+Total pairs available: 2413
+Using 240 train and 60 validation examples.
+Loading tokenizer and model: t5-small
+tokenizer_config.json: 100%|██████████████████████████████████████████████████████| 2.32k/2.32k [00:00<00:00, 2.33MB/s]
+spiece.model: 100%|██████████████████████████████████████████████████████████████████| 792k/792k [00:01<00:00, 509kB/s]
+tokenizer.json: 100%|█████████████████████████████████████████████████████████████| 1.39M/1.39M [00:01<00:00, 1.18MB/s]
+config.json: 100%|████████████████████████████████████████████████████████████████████████| 1.21k/1.21k [00:00<?, ?B/s]
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download.For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+model.safetensors: 100%|████████████████████████████████████████████████████████████| 242M/242M [00:55<00:00, 4.34MB/s]
+generation_config.json: 100%|█████████████████████████████████████████████████████████████████| 147/147 [00:00<?, ?B/s]
+Tokenizing datasets...
+Map: 100%|███████████████████████████████████████████████████████████████████| 240/240 [00:00<00:00, 807.56 examples/s]
+Map: 100%|█████████████████████████████████████████████████████████████████████| 60/60 [00:00<00:00, 690.63 examples/s]
+Setting up training arguments...
+Traceback (most recent call last):
+  File "C:\CTI_Pipeline\finetune_t5_small.py", line 75, in <module>
+    training_args = Seq2SeqTrainingArguments(
+TypeError: Seq2SeqTrainingArguments.__init__() got an unexpected keyword argument 'evaluation_strategy'
+
+(venv) C:\CTI_Pipeline>pip install --upgrade transformers accelerate datasets evaluate
+Requirement already satisfied: transformers in c:\cti_pipeline\venv\lib\site-packages (4.57.3)
+Requirement already satisfied: accelerate in c:\cti_pipeline\venv\lib\site-packages (1.12.0)
+Requirement already satisfied: datasets in c:\cti_pipeline\venv\lib\site-packages (4.4.1)
+Requirement already satisfied: evaluate in c:\cti_pipeline\venv\lib\site-packages (0.4.6)
+Requirement already satisfied: regex!=2019.12.17 in c:\cti_pipeline\venv\lib\site-packages (from transformers) (2025.11.3)
+Requirement already satisfied: safetensors>=0.4.3 in c:\cti_pipeline\venv\lib\site-packages (from transformers) (0.7.0)
+Requirement already satisfied: tqdm>=4.27 in c:\cti_pipeline\venv\lib\site-packages (from transformers) (4.67.1)
+Requirement already satisfied: requests in c:\cti_pipeline\venv\lib\site-packages (from transformers) (2.32.5)
+Requirement already satisfied: filelock in c:\cti_pipeline\venv\lib\site-packages (from transformers) (3.19.1)
+Requirement already satisfied: huggingface-hub<1.0,>=0.34.0 in c:\cti_pipeline\venv\lib\site-packages (from transformers) (0.36.0)
+Requirement already satisfied: tokenizers<=0.23.0,>=0.22.0 in c:\cti_pipeline\venv\lib\site-packages (from transformers) (0.22.1)
+Requirement already satisfied: pyyaml>=5.1 in c:\cti_pipeline\venv\lib\site-packages (from transformers) (6.0.3)
+Requirement already satisfied: packaging>=20.0 in c:\cti_pipeline\venv\lib\site-packages (from transformers) (25.0)
+Requirement already satisfied: numpy>=1.17 in c:\cti_pipeline\venv\lib\site-packages (from transformers) (2.1.2)
+Requirement already satisfied: torch>=2.0.0 in c:\cti_pipeline\venv\lib\site-packages (from accelerate) (2.5.1+cu124)
+Requirement already satisfied: psutil in c:\cti_pipeline\venv\lib\site-packages (from accelerate) (7.1.3)
+Requirement already satisfied: multiprocess<0.70.19 in c:\cti_pipeline\venv\lib\site-packages (from datasets) (0.70.18)
+Requirement already satisfied: pyarrow>=21.0.0 in c:\cti_pipeline\venv\lib\site-packages (from datasets) (22.0.0)
+Requirement already satisfied: pandas in c:\cti_pipeline\venv\lib\site-packages (from datasets) (2.3.3)
+Requirement already satisfied: xxhash in c:\cti_pipeline\venv\lib\site-packages (from datasets) (3.6.0)
+Requirement already satisfied: fsspec[http]<=2025.10.0,>=2023.1.0 in c:\cti_pipeline\venv\lib\site-packages (from datasets) (2025.9.0)
+Requirement already satisfied: dill<0.4.1,>=0.3.0 in c:\cti_pipeline\venv\lib\site-packages (from datasets) (0.4.0)
+Requirement already satisfied: httpx<1.0.0 in c:\cti_pipeline\venv\lib\site-packages (from datasets) (0.28.1)
+Requirement already satisfied: aiohttp!=4.0.0a0,!=4.0.0a1 in c:\cti_pipeline\venv\lib\site-packages (from fsspec[http]<=2025.10.0,>=2023.1.0->datasets) (3.13.2)
+Requirement already satisfied: httpcore==1.* in c:\cti_pipeline\venv\lib\site-packages (from httpx<1.0.0->datasets) (1.0.9)
+Requirement already satisfied: idna in c:\cti_pipeline\venv\lib\site-packages (from httpx<1.0.0->datasets) (3.11)
+Requirement already satisfied: anyio in c:\cti_pipeline\venv\lib\site-packages (from httpx<1.0.0->datasets) (4.11.0)
+Requirement already satisfied: certifi in c:\cti_pipeline\venv\lib\site-packages (from httpx<1.0.0->datasets) (2025.11.12)
+Requirement already satisfied: h11>=0.16 in c:\cti_pipeline\venv\lib\site-packages (from httpcore==1.*->httpx<1.0.0->datasets) (0.16.0)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in c:\cti_pipeline\venv\lib\site-packages (from huggingface-hub<1.0,>=0.34.0->transformers) (4.9.0)
+Requirement already satisfied: urllib3<3,>=1.21.1 in c:\cti_pipeline\venv\lib\site-packages (from requests->transformers) (2.5.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in c:\cti_pipeline\venv\lib\site-packages (from requests->transformers) (3.4.4)
+Requirement already satisfied: jinja2 in c:\cti_pipeline\venv\lib\site-packages (from torch>=2.0.0->accelerate) (3.1.3)
+Requirement already satisfied: networkx in c:\cti_pipeline\venv\lib\site-packages (from torch>=2.0.0->accelerate) (3.3)
+Requirement already satisfied: sympy==1.13.1 in c:\cti_pipeline\venv\lib\site-packages (from torch>=2.0.0->accelerate) (1.13.1)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in c:\cti_pipeline\venv\lib\site-packages (from sympy==1.13.1->torch>=2.0.0->accelerate) (1.3.0)
+Requirement already satisfied: colorama in c:\cti_pipeline\venv\lib\site-packages (from tqdm>=4.27->transformers) (0.4.6)
+Requirement already satisfied: pytz>=2020.1 in c:\cti_pipeline\venv\lib\site-packages (from pandas->datasets) (2025.2)
+Requirement already satisfied: tzdata>=2022.7 in c:\cti_pipeline\venv\lib\site-packages (from pandas->datasets) (2025.2)
+Requirement already satisfied: python-dateutil>=2.8.2 in c:\cti_pipeline\venv\lib\site-packages (from pandas->datasets)(2.9.0.post0)
+Requirement already satisfied: multidict<7.0,>=4.5 in c:\cti_pipeline\venv\lib\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets) (6.7.0)
+Requirement already satisfied: async-timeout<6.0,>=4.0 in c:\cti_pipeline\venv\lib\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets) (5.0.1)
+Requirement already satisfied: yarl<2.0,>=1.17.0 in c:\cti_pipeline\venv\lib\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets) (1.22.0)
+Requirement already satisfied: aiosignal>=1.4.0 in c:\cti_pipeline\venv\lib\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets) (1.4.0)
+Requirement already satisfied: propcache>=0.2.0 in c:\cti_pipeline\venv\lib\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets) (0.4.1)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in c:\cti_pipeline\venv\lib\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets) (2.6.1)
+Requirement already satisfied: frozenlist>=1.1.1 in c:\cti_pipeline\venv\lib\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets) (1.8.0)
+Requirement already satisfied: attrs>=17.3.0 in c:\cti_pipeline\venv\lib\site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<=2025.10.0,>=2023.1.0->datasets) (25.4.0)
+Requirement already satisfied: six>=1.5 in c:\cti_pipeline\venv\lib\site-packages (from python-dateutil>=2.8.2->pandas->datasets) (1.17.0)
+Requirement already satisfied: exceptiongroup>=1.0.2 in c:\cti_pipeline\venv\lib\site-packages (from anyio->httpx<1.0.0->datasets) (1.3.1)
+Requirement already satisfied: sniffio>=1.1 in c:\cti_pipeline\venv\lib\site-packages (from anyio->httpx<1.0.0->datasets) (1.3.1)
+Requirement already satisfied: MarkupSafe>=2.0 in c:\cti_pipeline\venv\lib\site-packages (from jinja2->torch>=2.0.0->accelerate) (2.1.5)
+
+[notice] A new release of pip is available: 23.0.1 -> 25.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+(venv) C:\CTI_Pipeline>python finetune_t5_small.py
+Loading dataset: C:\CTI_Pipeline\data\dataset_summaries.jsonl
+Total samples: 2413
+Train: 240, Val: 60
+Loading T5-small…
+Tokenizing…
+Map: 100%|██████████████████████████████████████████████████████████████████| 240/240 [00:00<00:00, 1150.39 examples/s]
+Map: 100%|█████████████████████████████████████████████████████████████████████| 60/60 [00:00<00:00, 931.88 examples/s]
+Setting Trainer arguments (old-version safe)…
+C:\CTI_Pipeline\finetune_t5_small.py:90: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `Seq2SeqTrainer.__init__`. Use `processing_class` instead.
+  trainer = Seq2SeqTrainer(
+Training…
+{'loss': 2.4092, 'grad_norm': 2.8796310424804688, 'learning_rate': 2.9583333333333335e-05, 'epoch': 0.83}
+{'loss': 1.0234, 'grad_norm': 4.764907360076904, 'learning_rate': 8.75e-06, 'epoch': 1.67}
+{'train_runtime': 19.8231, 'train_samples_per_second': 24.214, 'train_steps_per_second': 6.054, 'train_loss': 1.5540488719940186, 'epoch': 2.0}
+100%|████████████████████████████████████████████████████████████████████████████████| 120/120 [00:19<00:00,  6.05it/s]
+Saving model…
+Done. Model saved to: C:\CTI_Pipeline\outputs\t5_small_finetuned
+
+(venv) C:\CTI_Pipeline>python generate_predictions.py
+Device: cuda
+Loading model…
+Generating predictions: 938it [22:33,  1.44s/it]
+Traceback (most recent call last):
+  File "C:\CTI_Pipeline\generate_predictions.py", line 34, in <module>
+    out = model.generate(
+  File "C:\CTI_Pipeline\venv\lib\site-packages\torch\utils\_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "C:\CTI_Pipeline\venv\lib\site-packages\transformers\generation\utils.py", line 2564, in generate
+    result = decoding_method(
+  File "C:\CTI_Pipeline\venv\lib\site-packages\transformers\generation\utils.py", line 3377, in _beam_search
+    model_kwargs["past_key_values"].reorder_cache(beam_idx)
+  File "C:\CTI_Pipeline\venv\lib\site-packages\transformers\cache_utils.py", line 1308, in reorder_cache
+    self.self_attention_cache.reorder_cache(beam_idx)
+  File "C:\CTI_Pipeline\venv\lib\site-packages\transformers\cache_utils.py", line 832, in reorder_cache
+    self.layers[layer_idx].reorder_cache(beam_idx)
+  File "C:\CTI_Pipeline\venv\lib\site-packages\transformers\cache_utils.py", line 81, in reorder_cache
+    self.values = self.values.index_select(0, beam_idx.to(self.values.device))
+KeyboardInterrupt
+
+(venv) C:\CTI_Pipeline>pip install huggingface_hub[hf_xet]
+Requirement already satisfied: huggingface_hub[hf_xet] in c:\cti_pipeline\venv\lib\site-packages (0.36.0)
+Requirement already satisfied: requests in c:\cti_pipeline\venv\lib\site-packages (from huggingface_hub[hf_xet]) (2.32.5)
+Requirement already satisfied: filelock in c:\cti_pipeline\venv\lib\site-packages (from huggingface_hub[hf_xet]) (3.19.1)
+Requirement already satisfied: packaging>=20.9 in c:\cti_pipeline\venv\lib\site-packages (from huggingface_hub[hf_xet])(25.0)
+Requirement already satisfied: pyyaml>=5.1 in c:\cti_pipeline\venv\lib\site-packages (from huggingface_hub[hf_xet]) (6.0.3)
+Requirement already satisfied: fsspec>=2023.5.0 in c:\cti_pipeline\venv\lib\site-packages (from huggingface_hub[hf_xet]) (2025.9.0)
+Requirement already satisfied: tqdm>=4.42.1 in c:\cti_pipeline\venv\lib\site-packages (from huggingface_hub[hf_xet]) (4.67.1)
+Requirement already satisfied: typing-extensions>=3.7.4.3 in c:\cti_pipeline\venv\lib\site-packages (from huggingface_hub[hf_xet]) (4.9.0)
+Requirement already satisfied: colorama in c:\cti_pipeline\venv\lib\site-packages (from tqdm>=4.42.1->huggingface_hub[hf_xet]) (0.4.6)
+Requirement already satisfied: urllib3<3,>=1.21.1 in c:\cti_pipeline\venv\lib\site-packages (from requests->huggingface_hub[hf_xet]) (2.5.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in c:\cti_pipeline\venv\lib\site-packages (from requests->huggingface_hub[hf_xet]) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in c:\cti_pipeline\venv\lib\site-packages (from requests->huggingface_hub[hf_xet]) (3.11)
+Requirement already satisfied: certifi>=2017.4.17 in c:\cti_pipeline\venv\lib\site-packages (from requests->huggingface_hub[hf_xet]) (2025.11.12)
+
+[notice] A new release of pip is available: 23.0.1 -> 25.3
+[notice] To update, run: python.exe -m pip install --upgrade pip
+
+(venv) C:\CTI_Pipeline>python generate_predictions.py
+Device: cuda   FP16: True
+Total items: 25788
+Found existing output with 938 completed predictions.
+Generating:  33%|██████████████████████▋                                             | 259/777 [12:54<25:49,  2.99s/it]
+Traceback (most recent call last):
+  File "C:\CTI_Pipeline\generate_predictions.py", line 59, in <module>
+    out = model.generate(
+  File "C:\CTI_Pipeline\venv\lib\site-packages\torch\utils\_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "C:\CTI_Pipeline\venv\lib\site-packages\transformers\generation\utils.py", line 2564, in generate
+    result = decoding_method(
+  File "C:\CTI_Pipeline\venv\lib\site-packages\transformers\generation\utils.py", line 3265, in _beam_search
+    model_outputs = self(**model_inputs, return_dict=True)
+  File "C:\CTI_Pipeline\venv\lib\site-packages\torch\nn\modules\module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "C:\CTI_Pipeline\venv\lib\site-packages\torch\nn\modules\module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\CTI_Pipeline\venv\lib\site-packages\transformers\models\t5\modeling_t5.py", line 1764, in forward
+    decoder_outputs = self.decoder(
+  File "C:\CTI_Pipeline\venv\lib\site-packages\torch\nn\modules\module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "C:\CTI_Pipeline\venv\lib\site-packages\torch\nn\modules\module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\CTI_Pipeline\venv\lib\site-packages\transformers\models\t5\modeling_t5.py", line 1100, in forward
+    layer_outputs = layer_module(
+  File "C:\CTI_Pipeline\venv\lib\site-packages\transformers\modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+  File "C:\CTI_Pipeline\venv\lib\site-packages\torch\nn\modules\module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "C:\CTI_Pipeline\venv\lib\site-packages\torch\nn\modules\module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "C:\CTI_Pipeline\venv\lib\site-packages\transformers\utils\deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "C:\CTI_Pipeline\venv\lib\site-packages\transformers\models\t5\modeling_t5.py", line 737, in forward
+    hidden_states = self.layer[-1](hidden_states)
+  File "C:\CTI_Pipeline\venv\lib\site-packages\torch\nn\modules\module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "C:\CTI_Pipeline\venv\lib\site-packages\torch\nn\modules\module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+KeyboardInterrupt
+
+(venv) C:\CTI_Pipeline>python generate_predictions.py
+Device: cuda   FP16: True
+Total items: 2414
+Found existing output with 0 completed predictions.
+Generating: 100%|██████████████████████████████████████████████████████████████████████| 76/76 [02:06<00:00,  1.66s/it]
+DONE. Predictions saved to: C:\CTI_Pipeline\outputs\predicted_summaries.jsonl
+
+(venv) C:\CTI_Pipeline>python evaluate_model.py
+Loaded 2414 summary pairs.
+Downloading builder script: 6.14kB [00:00, 4.18MB/s]
+Downloading builder script: 7.95kB [00:00, ?B/s]
+Downloading builder script: 8.15kB [00:00, ?B/s]
+
+Computing ROUGE...
+ROUGE-L: 0.6314741562079562
+
+Computing BERTScore...
+tokenizer_config.json: 100%|████████████████████████████████████████████████████████████████| 25.0/25.0 [00:00<?, ?B/s]
+config.json: 100%|████████████████████████████████████████████████████████████████████████████| 482/482 [00:00<?, ?B/s]
+vocab.json: 100%|███████████████████████████████████████████████████████████████████| 899k/899k [00:00<00:00, 1.40MB/s]
+merges.txt: 100%|███████████████████████████████████████████████████████████████████| 456k/456k [00:00<00:00, 1.05MB/s]
+tokenizer.json: 100%|█████████████████████████████████████████████████████████████| 1.36M/1.36M [00:00<00:00, 1.56MB/s]
+Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download.For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+WARNING:huggingface_hub.file_download:Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+model.safetensors: 100%|██████████████████████████████████████████████████████████| 1.42G/1.42G [04:26<00:00, 5.33MB/s]
+Some weights of RobertaModel were not initialized from the model checkpoint at roberta-large and are newly initialized:['pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Warning: Empty reference sentence detected; setting raw BERTScores to 0.
+BERTScore mean F1: 0.8964265566427252
+
+Computing BLEU...
+BLEU: 1.2079077278484742e-83
+
+Saved evaluation results → C:\CTI_Pipeline\outputs\evaluation_results.json
+
+(venv) C:\CTI_Pipeline>python make_human_eval_csv.py
+Loading reference summaries...
+Loading model predictions...
+Writing rows: 100%|█████████████████████████████████████████████████████████████████| 30/30 [00:00<00:00, 15010.03it/s]
+Saved human eval CSV → C:\CTI_Pipeline\outputs\human_eval_sample.csv
+
+(venv) C:\CTI_Pipeline>
