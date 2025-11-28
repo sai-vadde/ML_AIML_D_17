@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Model outputs
+outputs/
+checkpoints/
+*.pt
+*.bin
+*.safetensors
+
+# Hugging Face caches
+huggingface/
+hf_cache/
+cache/
+transformers_cache/
+
+# Pip
+pip-wheel-metadata/
+
+# PyTorch artifacts
+*.pt
+*.pth
+
+# Large temp files
+*.zip
+*.tar
+*.gz
+*.7z
+
+# VS Code
+.vscode/
